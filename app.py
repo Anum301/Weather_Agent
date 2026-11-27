@@ -143,7 +143,6 @@ with st.container():
     st.markdown('</div>', unsafe_allow_html=True)
 
 # ✨ NEW CHANGE - Last Updated Line
-st.caption(f"🕒 Last Updated: {datetime.now().strftime('%I:%M %p')} • Source: Open-Meteo • Location: {name}, {country} • By Samina")
 
 st.markdown("<br>", unsafe_allow_html=True)
 
