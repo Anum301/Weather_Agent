@@ -101,7 +101,7 @@ with st.sidebar:
     if st.button("London"): city_in = "London"
     st.button("Check Weather ✨", type="primary")
     st.markdown("---")
-    st.markdown("Made with 💖 by Samina")
+    st.markdown("Made by Samina")
 
 loc = get_coords(city_in)
 if not loc:
