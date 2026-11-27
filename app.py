@@ -1,4 +1,4 @@
-# app.py - V4 FINAL - Clean, No Deep Agent, No Overlap
+# app.py - FINAL - Samina Live Weather - No Deep Agent
 import streamlit as st
 import requests
 import pandas as pd
@@ -6,13 +6,12 @@ import plotly.express as px
 from datetime import datetime
 from io import BytesIO
 
-st.set_page_config(page_title="Anum Live Weather", page_icon="🌦️", layout="wide")
+st.set_page_config(page_title="Samina Live Weather", page_icon="🌦️", layout="wide")
 
 st.markdown("""
 <style>
 .stApp{ background:#f0fdfa; }
 h1,h2,h3{ color:#0f766e !important; }
-/* HERO - OVERLAP FIX: flex hataya, simple 2 columns */
 .hero{
  background: linear-gradient(135deg,#0f766e,#14b8a6 55%,#f97316);
  color:white; border-radius:24px; padding:28px;
@@ -38,7 +37,7 @@ div[data-testid="stDownloadButton"]>button{ background:#f97316 !important; borde
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("<h1 style='text-align:center'>🌦️ Anum Live Weather</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='text-align:center'>🌦️ Samina Live Weather</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align:center;color:#f97316;font-weight:700'>Live Weather • Storm Prediction • News Report</p>", unsafe_allow_html=True)
 
 def get_coords(city):
@@ -78,7 +77,7 @@ def make_pdf(city_full, data, level, score, max_rain, rain_time, max_wind):
     w, h = A4
     c.setFillColorRGB(0.06, 0.46, 0.43); c.rect(0, h-70, w, 70, fill=1, stroke=0)
     c.setFillColorRGB(1,1,1); c.setFont("Helvetica-Bold", 18)
-    c.drawCentredString(w/2, h-35, "Anum Live Weather - Storm Report")
+    c.drawCentredString(w/2, h-35, "Samina Live Weather - Storm Report")
     c.setFont("Helvetica", 10)
     c.drawCentredString(w/2, h-55, f"City: {city_full} | {datetime.now().strftime('%d %b %Y %I:%M %p')}")
     cur = data["current"]; y = h-110
@@ -92,7 +91,7 @@ def make_pdf(city_full, data, level, score, max_rain, rain_time, max_wind):
         c.drawString(20*mm, y, ln); y-=16
     c.showPage(); c.save(); buf.seek(0); return buf.getvalue()
 
-# SIDEBAR - DEEP AGENT HATA DIYA
+# SIDEBAR
 with st.sidebar:
     st.markdown("### 🌍 Choose City")
     city_in = st.text_input("Search any city", "Karachi")
@@ -101,6 +100,8 @@ with st.sidebar:
     if st.button("Islamabad"): city_in = "Islamabad"
     if st.button("London"): city_in = "London"
     st.button("Check Weather ✨", type="primary")
+    st.markdown("---")
+    st.markdown("Made with 💖 by Samina")
 
 loc = get_coords(city_in)
 if not loc:
@@ -110,7 +111,7 @@ data = get_weather(lat, lon)
 cur = data["current"]
 city_full = f"{name}, {country}"
 
-# Storm Prediction (Simple, No Deep Agent word)
+# Storm Prediction
 rain_probs = data["hourly"]["precipitation_probability"][:12]
 winds = data["hourly"]["wind_speed_10m"][:12]
 codes = data["hourly"]["weather_code"][:12]
@@ -126,7 +127,7 @@ elif score>=20: level="LOW RISK"
 else: level="NO STORM - SAFE"
 rain_time = data["hourly"]["time"][rain_probs.index(max_rain)]
 
-# HERO - OVERLAP FIX: Streamlit Columns use kiye, HTML flex nahi
+# HERO
 with st.container():
     st.markdown('<div class="hero">', unsafe_allow_html=True)
     colL, colR = st.columns([2,1])
@@ -141,9 +142,11 @@ with st.container():
         st.markdown(f"<p style='text-align:right'>Max {round(data['daily']['temperature_2m_max'][0])}° / Min {round(data['daily']['temperature_2m_min'][0])}°</p>", unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
+# ✨ NEW CHANGE - Last Updated Line
+st.caption(f"🕒 Last Updated: {datetime.now().strftime('%I:%M %p')} • Source: Open-Meteo • Location: {name}, {country} • By Samina")
+
 st.markdown("<br>", unsafe_allow_html=True)
 
-# NEXT 6 HOURS - OVERLAP FIX
 st.subheader("⏰ Next 6 Hours")
 hcols = st.columns(6)
 for i, col in enumerate(hcols):
@@ -172,7 +175,6 @@ for i, col in enumerate(cols):
     with col:
         st.markdown(f"<div class='day-card'><b>{label}</b><br><span style='font-size:30px'>{code_emoji(data['daily']['weather_code'][i])}</span><br><b>{round(data['daily']['temperature_2m_max'][i])}° / {round(data['daily']['temperature_2m_min'][i])}°</b><br><small>💧 {data['daily']['precipitation_probability_max'][i]}%</small></div>", unsafe_allow_html=True)
 
-# GRAPH - ERROR FIX: TealOrange hataya, sirf teal color
 st.subheader("📊 Temperature — Next 24 Hours")
 df = pd.DataFrame({"Time": pd.to_datetime(data["hourly"]["time"][:24]), "Temp": data["hourly"]["temperature_2m"][:24]})
 fig = px.bar(df, x="Time", y="Temp", color_discrete_sequence=["#14b8a6"])
