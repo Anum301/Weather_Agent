@@ -105,7 +105,7 @@ with st.sidebar:
 
 loc = get_coords(city_in)
 if not loc:
-    st.error("City nahi mili!"); st.stop()
+    st.error("City not found!"); st.stop()
 lat, lon, name, country = loc
 data = get_weather(lat, lon)
 cur = data["current"]
